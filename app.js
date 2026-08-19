@@ -13,15 +13,21 @@ const cationSelect = document.getElementById('cation-select');
 const anionSelect = document.getElementById('anion-select');
 const saltDisplay = document.getElementById('salt-display');
 const createSaltBtn = document.getElementById('create-salt-btn');
+const randomSaltBtn = document.getElementById('random-salt-btn');
+const addSaltBtn = document.getElementById('add-salt-btn');
+const revealSaltBtn = document.getElementById('reveal-salt-btn');
 const observationLog = document.getElementById('observation-log');
 const reagentGrid = document.getElementById('reagent-grid');
 
 // Visual Elements
 const tubeLiquid = document.getElementById('tube-liquid');
 const tubePrecipitate = document.getElementById('tube-precipitate');
+const solidSalt = document.getElementById('solid-salt');
 const bubblesEffect = document.getElementById('bubbles-effect');
 const fumesEffect = document.getElementById('fumes-effect');
 const washBtn = document.getElementById('wash-tube-btn');
+
+let saltVolume = 0;
 
 // Initialization
 function init() {
@@ -53,6 +59,9 @@ function init() {
     cationSelect.addEventListener('change', checkSaltReady);
     anionSelect.addEventListener('change', checkSaltReady);
     createSaltBtn.addEventListener('click', prepareSalt);
+    randomSaltBtn.addEventListener('click', generateRandomSalt);
+    addSaltBtn.addEventListener('click', addSaltToTube);
+    revealSaltBtn.addEventListener('click', revealSalt);
     washBtn.addEventListener('click', washTube);
 }
 
@@ -72,11 +81,50 @@ function prepareSalt() {
     state.selectedCation = cation;
     state.selectedAnion = anion;
     state.saltPrepared = true;
+    addSaltBtn.disabled = false;
+    revealSaltBtn.style.display = 'none';
     
     saltDisplay.textContent = `${cation.formula} + ${anion.formula}`;
     
-    logObservation(`Prepared salt: ${cation.name} ${anion.name}`, 'success');
+    logObservation(`Locked selection: ${cation.name} ${anion.name}. Click 'Add Salt to Tube' to add the salt.`, 'success');
     washTube();
+}
+
+function generateRandomSalt() {
+    const randomCation = chemistryData.cations[Math.floor(Math.random() * chemistryData.cations.length)];
+    const randomAnion = chemistryData.anions[Math.floor(Math.random() * chemistryData.anions.length)];
+    
+    state.selectedCation = randomCation;
+    state.selectedAnion = randomAnion;
+    state.saltPrepared = true;
+    
+    cationSelect.value = "";
+    anionSelect.value = "";
+    createSaltBtn.disabled = true;
+    addSaltBtn.disabled = false;
+    revealSaltBtn.style.display = 'block';
+    
+    saltDisplay.textContent = "Mystery Salt (?)";
+    logObservation("Generated a Mystery Salt! Perform tests to identify it.", "success");
+    washTube();
+}
+
+function revealSalt() {
+    if (state.selectedCation && state.selectedAnion) {
+        saltDisplay.textContent = `${state.selectedCation.formula} + ${state.selectedAnion.formula}`;
+        logObservation(`Mystery Salt revealed: ${state.selectedCation.name} ${state.selectedAnion.name}`, "default");
+        revealSaltBtn.style.display = 'none';
+    }
+}
+
+function addSaltToTube() {
+    if (saltVolume < 40) {
+        saltVolume += 10;
+        solidSalt.style.height = `${saltVolume}%`;
+        logObservation(`Added solid ${state.selectedCation.name} ${state.selectedAnion.name} salt to the test tube.`, 'default');
+    } else {
+        logObservation("The test tube already has a lot of salt. Extra salt settled at the bottom.", "default");
+    }
 }
 
 function handleAddReagent(reagent) {
@@ -96,6 +144,18 @@ function handleAddReagent(reagent) {
         }
         if (tubeLiquid.style.backgroundColor === '' || tubeLiquid.style.backgroundColor === 'transparent') {
             tubeLiquid.style.backgroundColor = 'rgba(200, 240, 255, 0.4)'; // water-like
+        }
+    }
+
+    if (reagent.id === 'water_cold' || reagent.id === 'water_hot') {
+        if (saltVolume > 0) {
+            saltVolume = Math.max(0, saltVolume - 20);
+            solidSalt.style.height = `${saltVolume}%`;
+            if (saltVolume > 0) {
+                logObservation("Salt partially dissolved. Extra salt remains settled at the bottom.", "default");
+            } else {
+                logObservation("Salt completely dissolved into the solution.", "default");
+            }
         }
     }
 
@@ -145,8 +205,11 @@ function applyReaction(rule) {
     logObservation(rule.message, 'success');
     
     if (rule.effect === 'precipitate') {
-        tubePrecipitate.style.height = '30%';
-        tubePrecipitate.style.backgroundColor = rule.color;
+        createPrecipitateParticles(rule.color);
+        setTimeout(() => {
+            tubePrecipitate.style.height = '30%';
+            tubePrecipitate.style.backgroundColor = rule.color;
+        }, 800);
     } 
     else if (rule.effect === 'bubbles') {
         bubblesEffect.style.display = 'block';
@@ -184,8 +247,24 @@ function createFumes() {
     }
 }
 
+function createPrecipitateParticles(color) {
+    for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'precipitate-particle';
+        p.style.setProperty('--ppt-color', color);
+        p.style.left = `${Math.random() * 80 + 10}%`;
+        p.style.width = `${Math.random() * 6 + 4}px`;
+        p.style.height = p.style.width;
+        p.style.animationDelay = `${Math.random() * 1}s`;
+        document.getElementById('test-tube').appendChild(p);
+        setTimeout(() => p.remove(), 2500);
+    }
+}
+
 function washTube() {
     state.reagentsAdded = [];
+    saltVolume = 0;
+    solidSalt.style.height = '0%';
     tubeLiquid.style.height = '0%';
     tubeLiquid.style.backgroundColor = 'transparent';
     tubePrecipitate.style.height = '0%';

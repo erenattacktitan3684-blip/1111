@@ -263,6 +263,21 @@ body {
     border-radius: 0 0 25px 25px;
 }
 
+.solid-salt {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background-color: #f8fafc;
+    border-radius: 0 0 25px 25px;
+    transition: height 0.3s ease-out, opacity 0.5s ease-in-out;
+    z-index: 1;
+    opacity: 0.95;
+    background-image: radial-gradient(rgba(0,0,0,0.1) 15%, transparent 20%);
+    background-size: 4px 4px;
+}
+
 .precipitate {
     position: absolute;
     bottom: 0;
@@ -270,10 +285,23 @@ body {
     width: 100%;
     height: 0%;
     background: transparent;
-    transition: height 1s ease-in-out, background-color 0.5s ease;
+    transition: height 1.5s ease-in-out, background-color 0.5s ease;
     border-radius: 0 0 25px 25px;
     opacity: 0.9;
     z-index: 2;
+}
+
+.precipitate-particle {
+    position: absolute;
+    background-color: var(--ppt-color, #fff);
+    border-radius: 50%;
+    animation: pptFall 2s ease-in forwards;
+}
+
+@keyframes pptFall {
+    0% { top: 30%; opacity: 0; transform: scale(0.5); }
+    10% { opacity: 1; transform: scale(1); }
+    100% { top: 90%; opacity: 0; transform: scale(1.2); }
 }
 
 .bubbles {

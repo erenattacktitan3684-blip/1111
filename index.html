@@ -33,7 +33,10 @@
             <div class="current-salt glass-panel">
                 <h3>Current Salt</h3>
                 <div id="salt-display" class="salt-formula">Unknown</div>
-                <button id="create-salt-btn" class="glass-btn primary" disabled>Prepare Salt</button>
+                <button id="create-salt-btn" class="glass-btn primary" disabled>Lock Selection</button>
+                <button id="random-salt-btn" class="glass-btn primary" style="margin-top: 10px; background: linear-gradient(135deg, #a855f7, #ec4899); box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);">Mystery Salt</button>
+                <button id="add-salt-btn" class="glass-btn secondary" disabled style="margin-top: 10px;">Add Salt to Tube</button>
+                <button id="reveal-salt-btn" class="glass-btn secondary" style="margin-top: 10px; display: none; background: rgba(239, 68, 68, 0.2); border-color: #ef4444;">Reveal Answer</button>
             </div>
         </aside>
 
@@ -55,6 +58,7 @@
                         <div class="liquid" id="tube-liquid">
                             <div class="bubbles" id="bubbles-effect"></div>
                         </div>
+                        <div class="solid-salt" id="solid-salt"></div>
                         <div class="precipitate" id="tube-precipitate"></div>
                     </div>
                 </div>
