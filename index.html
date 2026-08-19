@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qualitative Analysis Simulation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar for Salt Selection -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h1>ChemLab</h1>
+                <p>Qualitative Analysis</p>
+            </div>
+            
+            <div class="selection-group">
+                <label for="cation-select">Select Cation</label>
+                <select id="cation-select" class="glass-select">
+                    <option value="" disabled selected>Choose a cation...</option>
+                </select>
+            </div>
+            
+            <div class="selection-group">
+                <label for="anion-select">Select Anion</label>
+                <select id="anion-select" class="glass-select">
+                    <option value="" disabled selected>Choose an anion...</option>
+                </select>
+            </div>
+
+            <div class="current-salt glass-panel">
+                <h3>Current Salt</h3>
+                <div id="salt-display" class="salt-formula">Unknown</div>
+                <button id="create-salt-btn" class="glass-btn primary" disabled>Prepare Salt</button>
+            </div>
+        </aside>
+
+        <!-- Main Workbench -->
+        <main class="workbench">
+            <!-- Feedback Panel -->
+            <div class="feedback-panel glass-panel" id="feedback-panel">
+                <h2>Observations</h2>
+                <ul id="observation-log" class="log-list">
+                    <li class="log-item default">Select a salt to begin the experiment.</li>
+                </ul>
+            </div>
+
+            <!-- Virtual Lab Area -->
+            <div class="lab-area">
+                <div class="test-tube-stand">
+                    <div class="test-tube" id="test-tube">
+                        <div class="fumes" id="fumes-effect"></div>
+                        <div class="liquid" id="tube-liquid">
+                            <div class="bubbles" id="bubbles-effect"></div>
+                        </div>
+                        <div class="precipitate" id="tube-precipitate"></div>
+                    </div>
+                </div>
+                <div class="workbench-controls">
+                    <button id="wash-tube-btn" class="glass-btn secondary">Wash Test Tube</button>
+                </div>
+            </div>
+
+            <!-- Reagent Shelf -->
+            <div class="reagent-shelf glass-panel">
+                <h2>Reagents & Actions</h2>
+                <div class="reagent-grid" id="reagent-grid">
+                    <!-- Reagents will be populated dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="chemistryData.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
